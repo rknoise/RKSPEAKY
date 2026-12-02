@@ -1,0 +1,11 @@
+env/
+models/
+outputs/
+cache/
+logs/
+__pycache__/
+*.pyc
+voices/*.wav
+voices/*.txt
+pronunciation.txt
+settings.json

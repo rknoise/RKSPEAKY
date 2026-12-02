@@ -1,0 +1,14 @@
+pywebview>=5.0
+numpy
+scipy
+soundfile>=0.12.1
+pyloudnorm
+num2words
+huggingface_hub
+coqui-tts
+piper-tts
+edge-tts
+six
+setuptools
+packaging
+transformers>=4.57,<5

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>RKspeaky</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<svg id="claws" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+  <defs><filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g fill="#5dff1a" filter="url(#gl)" opacity=".9">
+    <polygon points="250,0 292,0 205,150 190,150"/>
+    <polygon points="305,0 340,0 270,120 258,120"/>
+    <polygon points="352,0 392,0 340,90 330,90"/>
+  </g>
+</svg>
+<div id="noise"></div>
+
+<div id="app">
+  <header class="pywebview-drag-region" id="top">
+    <div class="logo">
+      <div class="logo-ico"><img src="icon.png" alt=""></div>
+      <div class="logo-txt"><div class="brand"><span class="rk">RK</span><span class="sp">SPEAKY</span></div><div class="sub">TEXT TO SPEECH</div></div>
+    </div>
+  </header>
+  <div class="winbtns">
+    <button id="wmin" title="Kicsinyítés"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="wmax" title="Maximalizálás"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></svg></button>
+    <button id="wclose" title="Bezárás"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+
+  <section id="controls" class="frame wide">
+    <div class="ctl">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+      <div class="fld"><label>Modell</label><select id="engine"></select></div>
+    </div>
+    <div class="ctl">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 0-4 4v3a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM6 11a6 6 0 0 0 12 0M12 17v3"/></svg>
+      <div class="fld"><label>Hangszín</label><select id="voice"></select></div>
+    </div>
+    <div class="ctl">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <div class="fld"><label>Sebesség</label><div class="sl"><input type="range" id="speed" min="0.6" max="1.6" step="0.05" value="1"><span id="speedv">1.0x</span></div></div>
+    </div>
+    <div class="ctl">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      <div class="fld"><label>Hangerő</label><div class="sl"><input type="range" id="volume" min="0" max="100" step="1" value="100"><span id="volumev">100%</span></div></div>
+    </div>
+    <div class="ctl">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+      <div class="fld"><label>Hangstílus</label>
+        <select id="style"><option value="default">★ Alapértelmezett</option><option value="stable">Stabil – hírolvasó</option><option value="calm">Nyugodt narrátor</option><option value="lively">Élénk</option></select></div>
+    </div>
+    <button id="advbtn" class="more"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span>További<br>beállítások</span></button>
+  </section>
+
+  <section id="adv" class="frame wide hidden">
+    <div class="grid">
+      <label>Mondatok közti szünet (ms)<input type="number" id="pause_sentence" min="0" max="3000" step="50" value="250"></label>
+      <label>Bekezdések közti szünet (ms)<input type="number" id="pause_para" min="0" max="5000" step="50" value="700"></label>
+      <label>Seed (-1 = véletlen)<input type="number" id="seed" min="-1" value="-1"></label>
+      <label>Export formátum<select id="format"><option value="wav">WAV (24 bit)</option><option value="mp3">MP3</option><option value="flac">FLAC</option></select></label>
+      <label>Mintavétel<select id="srate"><option value="0">Eredeti</option><option value="44100">44,1 kHz</option><option value="48000">48 kHz (videó)</option></select></label>
+      <label>Hangerő-normalizálás<select id="norm"><option value="off">Ki</option><option value="peak">Csúcs −1 dB</option><option value="lufs">−16 LUFS (videó/podcast)</option></select></label>
+      <label class="chk"><input type="checkbox" id="normalize" checked> Szöveg-előkészítés (számok, dátumok, rövidítések)</label>
+      <label class="chk"><input type="checkbox" id="join_lines"> Sortörések összefűzése (tört sorú szöveghez)</label>
+      <label class="chk"><input type="checkbox" id="srt"> Felirat (.srt) mentése a hang mellé</label>
+      <div class="dictbox"><span>Kiejtési szótár – soronként: szó=ahogy kiejtendő (pl. YouTube=júcsúb). A # sor megjegyzés.</span><textarea id="dict" spellcheck="false"></textarea><button class="mini" id="savedict">💾 Szótár mentése és alkalmazása</button></div>
+      <div class="btnrow">
+        <button class="mini" id="addvoice">+ Hangminta hozzáadása (klónozás)</button>
+        <button class="mini" id="openvoices">Hangminták mappa</button>
+        <button class="mini" id="openout">Kimenetek mappa</button>
+        <button class="mini" id="freevram">VRAM felszabadítása</button>
+      </div>
+      <div class="note" id="enginenote"></div>
+    </div>
+  </section>
+
+  <section id="editor" class="frame wide grow">
+    <svg class="docico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>
+    <textarea id="text" spellcheck="false" placeholder="Ide írd vagy illeszd be a szöveget..."></textarea>
+    <div class="editfoot"><span id="count">0 / 200000 karakter</span><button id="clear" class="ghost"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg> Törlés</button></div>
+  </section>
+
+  <div id="progress" class="hidden"><div id="bar"></div><span id="plabel"></span></div>
+
+  <footer id="transport">
+    <button class="pbtn" id="loadtxt"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Szöveg<br>betöltése</span></button>
+    <button class="pbtn" id="paste"><svg viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h6"/></svg><span>Vágólapról<br>beillesztés</span></button>
+    <div class="wavewrap"><canvas id="wave" width="260" height="60"></canvas><div id="time">0:00 / 0:00</div></div>
+    <button class="hex play" id="play" title="Lejátszás"><span class="hexin"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button>
+    <button class="hex dark" id="pause" title="Szünet"><span class="hexin"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button>
+    <button class="hex dark" id="stop" title="Leállítás"><span class="hexin"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg></span></button>
+    <button class="pbtn save" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg><span>Mentés<br>(audio fájl)</span></button>
+  </footer>
+
+  <div id="status"><span class="dot" id="dot"></span><span id="stext">Kész</span><span class="sp"></span>
+    <button id="logbtn" class="ghost">📋 Napló / hibák</button>
+    <svg class="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+    <span id="local">Lokális AI • Magyar • RTX</span></div>
+</div>
+<div id="toast"></div>
+<div id="logwin" class="hidden"><div class="logbox frame"><div class="loghead"><b>Napló és hibák</b><span class="sp"></span>
+<button class="mini" id="logrefresh">Frissítés</button><button class="mini" id="logcopy">Másolás</button><button class="mini" id="logclose">Bezár</button></div>
+<pre id="logtext"></pre></div></div>
+<audio id="player" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
