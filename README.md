@@ -20,9 +20,22 @@ Professzionális, teljesen helyi (offline) magyar TTS program, videógyártásra
 mondatonkénti generálás, **SRT felirat** a hang mellé, hangerő-normalizálás (−16 LUFS), WAV/MP3/FLAC export,
 hangklónozás, kiejtési szótár és magyar szövegelőkészítés (számok, dátumok, mértékegységek, rövidítések).
 
-## Elég a 24 GB VRAM?
-Igen, bőven. RTX 3090-en egyszerre is betölthető az összes motor:
-XTTS-v2 ≈ 4–6 GB, F5-TTS ≈ 3–4 GB, VoxCPM2 ≈ 8 GB, Piper CPU-n fut. (A „VRAM felszabadítása” gomb kiüríti őket.)
+## Gépigény
+
+| | Minimum | Ajánlott |
+|---|---|---|
+| **Rendszer** | Windows 10/11 (64 bit) | Windows 11 |
+| **Videókártya** | NVIDIA, 6 GB VRAM (pl. GTX 1660 / RTX 2060) – XTTS-v2 és Piper | NVIDIA RTX 3060 12 GB vagy erősebb (pl. RTX 3090 24 GB: az összes motor egyszerre betölthető) |
+| **Memória (RAM)** | 16 GB | 32 GB |
+| **Tárhely** | ~15 GB szabad (PyTorch + XTTS-v2) | 40 GB+ SSD (F5-TTS és VoxCPM2 is, mindegyik ~5 GB) |
+| **Processzor** | 4 magos, modern CPU | 8 magos vagy több |
+| **Szoftver** | Python 3.10–3.12, naprakész NVIDIA driver | Python 3.11 |
+| **Internet** | Telepítéskor és az első modell-letöltéskor kell, utána a program offline fut (kivéve az Edge hangokat) | |
+
+A program RTX 3090-en készült és ott lett tesztelve; a minimum értékek a modellek ismert igényein alapuló becslések.
+Videókártya nélkül a Piper CPU-n is használható, az XTTS-v2 viszont ilyenkor nagyon lassú.
+Az egyes motorok VRAM-igénye kb.: XTTS-v2 4–6 GB, F5-TTS 3–4 GB, VoxCPM2 ≈ 8 GB, Piper CPU-n fut.
+A „VRAM felszabadítása” gomb kiüríti a betöltött modelleket.
 
 ## Telepítés
 1. Python 3.11 (vagy 3.12) legyen telepítve, NVIDIA driver naprakész.
