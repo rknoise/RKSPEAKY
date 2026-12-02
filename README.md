@@ -1,4 +1,20 @@
-# RKspeaky – lokális magyar szövegfelolvasó (TTS)
+<p align="center">
+  <img src="assets/icon.png" alt="RKspeaky" width="260">
+</p>
+
+<h1 align="center">RKspeaky – lokális magyar szövegfelolvasó (TTS)</h1>
+
+<p align="center">
+  <b>English summary:</b> RKspeaky is a fully local (offline) Hungarian text-to-speech desktop app for Windows + NVIDIA GPU.<br>
+  Multiple voice models (XTTS-v2, Piper, F5-TTS-Hun, VoxCPM2), voice cloning, Hungarian text normalization,<br>
+  pronunciation dictionary, SRT export and loudness normalization for video production.
+</p>
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="RKspeaky képernyőkép" width="900">
+</p>
+
+---
 
 Professzionális, teljesen helyi (offline) magyar TTS program, videógyártásra is: hosszú szövegek,
 mondatonkénti generálás, **SRT felirat** a hang mellé, hangerő-normalizálás (−16 LUFS), WAV/MP3/FLAC export,
